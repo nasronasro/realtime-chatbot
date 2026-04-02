@@ -22,11 +22,15 @@ namespace realtime_chatbot.Services
         public async IAsyncEnumerable<string> GetStreamingResponse(
             string userPrompt,
             string connectionId,
+            bool conciseMode = false,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
+            string systemPrompt = conciseMode
+               ? "You are a friendly assistant. Answer briefly (1-2 sentences)."
+               : "\"You are a friendly, helpful assistant. Provide clear, direct answers – usually 1–3 sentences, but longer when needed for complex questions.\"";
             var history = _histories.GetOrAdd(connectionId, _ => new List<ChatMessage>
             {
-                new(Microsoft.Extensions.AI.ChatRole.System, "You are a very friendly assistant. Keep answers short")
+                new(Microsoft.Extensions.AI.ChatRole.System, systemPrompt)
             });
 
             if (string.IsNullOrWhiteSpace(userPrompt) || userPrompt.Length > 500)
@@ -40,9 +44,9 @@ namespace realtime_chatbot.Services
             var fullResponse = new StringBuilder();
             var options = new ChatOptions
             {
-                Temperature = 0.7f,
+                Temperature = conciseMode ? 0.7f : 0.85f,
                 TopP = 0.9f,
-                MaxOutputTokens = 256,
+                MaxOutputTokens = conciseMode ? 256 : 768, 
                 StopSequences = new[] { "\nUser:", "\nuser:" }
             };
 
