@@ -12,13 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -30,16 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# OS generated files
-Thumbs.db
-ehthumbs.db
-.Trashes
-.Spotlight-V100
-._*
-
-# Temporary files
-*.tmp
-*.temp
-*.swp
-*.swo
-*~
+.env
+.env.local
+.env.*.local
