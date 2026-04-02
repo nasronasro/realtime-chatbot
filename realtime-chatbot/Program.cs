@@ -1,3 +1,4 @@
+using Microsoft.Extensions.AI;
 using OllamaSharp;
 using realtime_chatbot.Hubs;
 using realtime_chatbot.Services;
@@ -10,7 +11,9 @@ builder.Services.AddControllers();
 // Register SignalR
 builder.Services.AddSignalR();
 
-builder.Services.AddSingleton<IOllamaApiClient>(new OllamaApiClient("http://localhost:11434", "deepseek-r1:1.5b"));
+builder.Services.AddSingleton<IChatClient>(new OllamaApiClient(
+    new Uri("http://localhost:11434"),
+    "deepseek-r1:1.5b"));
 
 // Register our Service
 builder.Services.AddScoped<ChatService>();
