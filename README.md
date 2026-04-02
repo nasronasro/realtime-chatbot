@@ -62,7 +62,7 @@ A high-performance, full-stack chatbot application featuring a **.NET 10** backe
     dotnet run
     ```
     
-    _The server typically starts on `https://localhost:7274` (check `launchSettings.json`)._
+    _The server typically starts on `https://localhost:YourPort` (check `launchSettings.json`)._
     
 
 ### 2. Frontend Setup
@@ -82,7 +82,7 @@ A high-performance, full-stack chatbot application featuring a **.NET 10** backe
 3. Configure your `.env` file:
     
     ```
-    VITE_API_BASE_URL=https://localhost:{YourPort}
+    VITE_API_BASE_URL=https://localhost:YourPort
     VITE_CHAT_HUB_PATH=/chathub
     ```
     
@@ -123,7 +123,3 @@ connection.on('ReceiveChunk', (chunk) => {
     
 - **SSL:** Run `dotnet dev-certs https --trust` if you encounter connection refused errors on Windows.
     
-
-##  License
-
-Developed as part of the **Boto Assistant** project (PFE 2026).
