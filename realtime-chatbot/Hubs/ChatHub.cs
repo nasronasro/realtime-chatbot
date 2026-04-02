@@ -14,7 +14,7 @@ namespace realtime_chatbot.Hubs
             _chatService = chatService;
         }
 
-        public async Task SendMessage(string userPrompt, bool conciseMode = false)
+        public async Task SendMessage(string userPrompt, bool conciseMode = false, bool instantMode = false)
         {
             var connectionId = Context.ConnectionId;
             var cts = new CancellationTokenSource();
@@ -33,7 +33,8 @@ namespace realtime_chatbot.Hubs
                 await foreach (var chunk in _chatService.GetStreamingResponse(
                     userPrompt,
                     connectionId,
-                    conciseMode, 
+                    conciseMode,
+                    instantMode,
                     cts.Token))
                 {
                     await Clients.Caller.SendAsync("ReceiveChunk", chunk);
