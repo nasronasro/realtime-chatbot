@@ -1,0 +1,50 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.tmp
+*.log
+*.vs/
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+
+# NuGet
+packages/
+*.nupkg
+.nuget/
+
+# IDEs
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+*.dll
+*.exe
+*.pdb
+*.cache
+*.lock
+*.nuget.props
+*.nuget.targets
+
+# Test results
+TestResults/
+*.trx
+
+# Coverage
+*.coverage
+coverage.json
+
+# Appsettings secrets
+appsettings.*.json
+
+# Logs
+logs/
+*.log

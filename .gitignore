@@ -1,0 +1,56 @@
+.gitignore for Boto Assistant (Full-stack .NET 10 + Vite)
+
+--- IDE & OS ---
+
+.vscode/
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstate
+Thumbs.db
+.DS_Store
+
+--- Backend (.NET) ---
+
+bin/
+obj/
+/Backend/bin/
+/Backend/obj/
+publish/
+*.log
+*.db
+
+SQL Server local DB files
+
+*.mdf
+*.ldf
+
+--- Frontend (Node/Vite) ---
+
+node_modules/
+/Frontend/node_modules/
+dist/
+/Frontend/dist/
+dist-ssr/
+*.local
+
+--- Environment Variables (CRITICAL) ---
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+--- AI & Cache ---
+
+.ollama/
+*.tmp
+.cache/
+
+--- Testing ---
+
+TestResults/
+/Backend/TestResults/

@@ -1,0 +1,6 @@
+@realtime_chatbot_HostAddress = http://localhost:5201
+
+GET {{realtime_chatbot_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

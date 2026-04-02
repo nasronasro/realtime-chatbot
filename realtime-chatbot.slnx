@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="realtime-chatbot/realtime-chatbot.csproj" />
+  <Project Path="realtime-chatbot.Tests/realtime-chatbot.Tests.csproj" />
+</Solution>
