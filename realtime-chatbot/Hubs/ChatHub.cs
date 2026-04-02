@@ -13,9 +13,11 @@ namespace realtime_chatbot.Hubs
 
         public async Task SendMessage(string userPrompt)
         {
-            await foreach (var chunk in _chatService.GetStreamingResponse(userPrompt))
+            var cancellationToken = Context.ConnectionAborted;
+
+            await foreach (var chunk in _chatService.GetStreamingResponse(userPrompt, cancellationToken))
             {
-                await Clients.Caller.SendAsync("ReceiveChunk", chunk);
+                await Clients.Caller.SendAsync("ReceiveChunk", chunk, cancellationToken);
             }
         }
     }
